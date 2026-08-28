@@ -41,13 +41,13 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
   };
 
   return (
-    <section id="reviews" className="py-20 bg-[#040816] relative border-t border-[#0047AB]/20">
+    <section id="reviews" className="py-20 bg-[#05130e] relative border-t border-[#10b981]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0047AB]/20 border border-[#82C8E5]/40 text-[#82C8E5] text-xs font-semibold uppercase tracking-widest mb-3">
-              <Star className="w-3.5 h-3.5 fill-[#82C8E5] text-[#82C8E5]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/20 border border-[#34d399]/40 text-[#34d399] text-xs font-semibold uppercase tracking-widest mb-3">
+              <Star className="w-3.5 h-3.5 fill-[#f59e0b] text-[#f59e0b]" />
               <span>{lang === 'en' ? 'Customer Voices' : 'ہمارے معزز مہمانوں کے تاثرات'}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
@@ -59,9 +59,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
           <button
             id="btn-open-review-modal"
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0a1128] hover:bg-[#0047AB] text-[#82C8E5] hover:text-white border border-[#0047AB]/40 text-sm font-bold transition-all shadow-md active:scale-95"
+            className="flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0a221a] hover:bg-[#059669] text-[#34d399] hover:text-white border border-[#10b981]/40 text-sm font-bold transition-all shadow-md active:scale-95"
           >
-            <Plus className="w-4 h-4 text-[#82C8E5]" />
+            <Plus className="w-4 h-4 text-[#f59e0b]" />
             <span>{lang === 'en' ? 'Share Your Experience' : 'اپنی رائے شیئر کریں'}</span>
           </button>
         </div>
@@ -71,7 +71,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-[#0a1128] p-6 rounded-2xl border border-[#0047AB]/25 flex flex-col justify-between space-y-4 hover:border-[#82C8E5]/50 transition-colors shadow-lg"
+              className="bg-[#0a221a] p-6 rounded-2xl border border-[#10b981]/25 flex flex-col justify-between space-y-4 hover:border-[#34d399]/50 transition-colors shadow-lg"
             >
               <div className="space-y-3">
                 {/* Rating stars */}
@@ -81,29 +81,29 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                       key={i}
                       className={`w-4 h-4 ${
                         i < rev.rating
-                          ? 'fill-[#82C8E5] text-[#82C8E5]'
-                          : 'fill-[#6D8196]/40 text-[#6D8196]/40'
+                          ? 'fill-[#f59e0b] text-[#f59e0b]'
+                          : 'fill-[#5e8174]/40 text-[#5e8174]/40'
                       }`}
                     />
                   ))}
-                  <span className="text-xs text-[#6D8196] ml-2 font-mono">{rev.date}</span>
+                  <span className="text-xs text-[#86efac]/60 ml-2 font-mono">{rev.date}</span>
                 </div>
 
-                <p className="text-[#d5dee6] text-xs sm:text-sm leading-relaxed italic">
+                <p className="text-[#d1fae5]/90 text-xs sm:text-sm leading-relaxed italic">
                   "{lang === 'en' ? rev.commentEn : rev.commentUr}"
                 </p>
               </div>
 
               {/* Author info */}
-              <div className="flex items-center gap-3 pt-3 border-t border-[#0047AB]/20">
+              <div className="flex items-center gap-3 pt-3 border-t border-[#10b981]/20">
                 <img
                   src={rev.avatar}
                   alt={rev.author}
-                  className="w-10 h-10 rounded-full object-cover border border-[#82C8E5]/40"
+                  className="w-10 h-10 rounded-full object-cover border border-[#34d399]/40"
                 />
                 <div>
                   <h4 className="font-bold text-sm text-white">{rev.author}</h4>
-                  <span className="text-[11px] text-[#82C8E5]/90 font-medium">{rev.tag}</span>
+                  <span className="text-[11px] text-[#34d399] font-medium">{rev.tag}</span>
                 </div>
               </div>
             </div>
@@ -119,13 +119,13 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="bg-[#0a1128] border border-[#0047AB]/40 rounded-2xl max-w-md w-full p-6 shadow-2xl relative"
+            className="bg-[#0a221a] border border-[#10b981]/40 rounded-2xl max-w-md w-full p-6 shadow-2xl relative"
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="font-serif font-bold text-xl text-white mb-1">
               {lang === 'en' ? 'Write a Review' : 'اپنی رائے درج کریں'}
             </h3>
-            <p className="text-xs text-[#6D8196] mb-4">
+            <p className="text-xs text-[#86efac]/70 mb-4">
               {lang === 'en'
                 ? 'Your feedback helps us continuously elevate our dining standards.'
                 : 'آپ کا فیڈبیک ہمارے لیے انتہائی قیمتی ہے۔'}
@@ -133,7 +133,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
 
             <form onSubmit={handleSubmitReview} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#d5dee6] mb-1">
+                <label className="block text-xs font-medium text-[#d1fae5] mb-1">
                   {lang === 'en' ? 'Your Name' : 'آپ کا نام'} *
                 </label>
                 <input
@@ -142,12 +142,12 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                   value={newAuthor}
                   onChange={(e) => setNewAuthor(e.target.value)}
                   placeholder="e.g. Bilal Khan"
-                  className="w-full bg-[#040816] border border-[#0047AB]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#82C8E5]"
+                  className="w-full bg-[#04100c] border border-[#10b981]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#34d399]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#d5dee6] mb-1">
+                <label className="block text-xs font-medium text-[#d1fae5] mb-1">
                   {lang === 'en' ? 'Rating' : 'ستارے / ریٹنگ'}
                 </label>
                 <div className="flex items-center gap-2">
@@ -156,11 +156,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                       key={star}
                       type="button"
                       onClick={() => setNewRating(star)}
-                      className="p-1 text-[#82C8E5] hover:scale-110 transition-transform"
+                      className="p-1 text-[#f59e0b] hover:scale-110 transition-transform"
                     >
                       <Star
                         className={`w-6 h-6 ${
-                          star <= newRating ? 'fill-[#82C8E5]' : 'text-[#6D8196]'
+                          star <= newRating ? 'fill-[#f59e0b]' : 'text-[#5e8174]'
                         }`}
                       />
                     </button>
@@ -169,7 +169,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#d5dee6] mb-1">
+                <label className="block text-xs font-medium text-[#d1fae5] mb-1">
                   {lang === 'en' ? 'Review / Comments' : 'تاثرات'} *
                 </label>
                 <textarea
@@ -178,7 +178,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                   value={newComment}
                   onChange={(e) => setNewComment(e.target.value)}
                   placeholder={lang === 'en' ? 'Tell us what you enjoyed most...' : 'کھانے اور سروس کے بارے میں لکھیں...'}
-                  className="w-full bg-[#040816] border border-[#0047AB]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#82C8E5] resize-none"
+                  className="w-full bg-[#04100c] border border-[#10b981]/40 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#34d399] resize-none"
                 />
               </div>
 
@@ -193,7 +193,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ lang }) => {
                 <button
                   type="submit"
                   disabled={isSubmitted}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#000080] text-white font-bold text-xs border border-[#82C8E5]/30 shadow-md"
+                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white font-bold text-xs border border-[#34d399]/40 shadow-md"
                 >
                   {isSubmitted
                     ? (lang === 'en' ? 'Submitted!' : 'شامل ہو گیا!')

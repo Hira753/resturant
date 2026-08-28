@@ -135,20 +135,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     >
       <div
         id="cart-drawer-panel"
-        className="w-full max-w-lg bg-[#0a1128] border-l border-[#0047AB]/30 h-full flex flex-col shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-[#0a221a] border-l border-[#10b981]/30 h-full flex flex-col shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 bg-[#070c1e] border-b border-[#0047AB]/20 flex items-center justify-between">
+        <div className="p-5 bg-[#05130e] border-b border-[#10b981]/20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0047AB]/20 border border-[#82C8E5]/40 flex items-center justify-center text-[#82C8E5]">
+            <div className="w-10 h-10 rounded-xl bg-[#059669]/20 border border-[#34d399]/40 flex items-center justify-center text-[#34d399]">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div>
               <h2 className="font-serif font-bold text-lg text-white">
                 {lang === 'en' ? 'Your Food Basket' : 'آپ کی آرڈر ٹوکری'}
               </h2>
-              <p className="text-xs text-[#6D8196]">
+              <p className="text-xs text-[#86efac]/70">
                 {items.length} {lang === 'en' ? 'item(s) selected' : 'اشیاء موجود ہیں'}
               </p>
             </div>
@@ -157,7 +157,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <button
             id="btn-close-cart"
             onClick={onClose}
-            className="w-9 h-9 rounded-lg bg-black/40 hover:bg-[#0047AB] text-[#6D8196] hover:text-white flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-lg bg-black/40 hover:bg-[#059669] text-[#86efac]/70 hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -167,14 +167,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
           {items.length === 0 ? (
             <div className="text-center py-16 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-[#6D8196]">
+              <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-[#86efac]/50">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white mb-1">
                   {lang === 'en' ? 'Your Basket is Empty' : 'آپ کی ٹوکری خالی ہے'}
                 </h3>
-                <p className="text-xs text-[#6D8196] max-w-xs mx-auto">
+                <p className="text-xs text-[#86efac]/70 max-w-xs mx-auto">
                   {lang === 'en'
                     ? 'Explore our mouth-watering BBQ, Karahi, and Biryani to add your favorites!'
                     : 'ہمارے مینیو سے باربی کیو، کڑاہی یا بریانی منتخب کریں۔'}
@@ -182,7 +182,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#000080] text-white border border-[#82C8E5]/30 font-bold text-xs hover:from-[#0055cc] hover:to-[#0047AB] transition-all shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] text-white border border-[#34d399]/40 font-bold text-xs hover:from-[#10b981] hover:to-[#059669] transition-all shadow-md"
               >
                 {lang === 'en' ? 'Explore Menu' : 'مینیو دیکھیں'}
               </button>
@@ -191,17 +191,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <>
               {/* Order Type Toggle */}
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
                   {lang === 'en' ? 'Order Fulfillment Type' : 'آرڈر کی قسم منتخب کریں'}
                 </label>
-                <div className="grid grid-cols-3 gap-2 bg-[#070c1e] p-1.5 rounded-xl border border-[#0047AB]/20">
+                <div className="grid grid-cols-3 gap-2 bg-[#04100c] p-1.5 rounded-xl border border-[#10b981]/20">
                   <button
                     type="button"
                     onClick={() => setOrderType('delivery')}
                     className={`py-2 px-1 rounded-lg text-xs font-bold transition-all ${
                       orderType === 'delivery'
-                        ? 'bg-gradient-to-r from-[#0047AB] to-[#000080] text-white border border-[#82C8E5]/40 shadow-md'
-                        : 'text-[#6D8196] hover:text-white'
+                        ? 'bg-gradient-to-r from-[#059669] to-[#047857] text-white border border-[#34d399]/50 shadow-md font-extrabold'
+                        : 'text-[#86efac]/70 hover:text-white'
                     }`}
                   >
                     🛵 {lang === 'en' ? 'Delivery' : 'ڈیلیوری'}
@@ -211,8 +211,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClick={() => setOrderType('takeaway')}
                     className={`py-2 px-1 rounded-lg text-xs font-bold transition-all ${
                       orderType === 'takeaway'
-                        ? 'bg-gradient-to-r from-[#0047AB] to-[#000080] text-white border border-[#82C8E5]/40 shadow-md'
-                        : 'text-[#6D8196] hover:text-white'
+                        ? 'bg-gradient-to-r from-[#059669] to-[#047857] text-white border border-[#34d399]/50 shadow-md font-extrabold'
+                        : 'text-[#86efac]/70 hover:text-white'
                     }`}
                   >
                     🛍️ {lang === 'en' ? 'Takeaway' : 'ٹیک اوے'}
@@ -222,8 +222,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClick={() => setOrderType('dinein')}
                     className={`py-2 px-1 rounded-lg text-xs font-bold transition-all ${
                       orderType === 'dinein'
-                        ? 'bg-gradient-to-r from-[#0047AB] to-[#000080] text-white border border-[#82C8E5]/40 shadow-md'
-                        : 'text-[#6D8196] hover:text-white'
+                        ? 'bg-gradient-to-r from-[#059669] to-[#047857] text-white border border-[#34d399]/50 shadow-md font-extrabold'
+                        : 'text-[#86efac]/70 hover:text-white'
                     }`}
                   >
                     🍽️ {lang === 'en' ? 'Dine-In' : 'ڈائن ان'}
@@ -234,7 +234,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Items List */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase font-bold text-[#82C8E5] tracking-wider">
+                  <span className="text-xs uppercase font-bold text-[#34d399] tracking-wider">
                     {lang === 'en' ? 'Order Summary' : 'آرڈر کی تفصیل'}
                   </span>
                   <button
@@ -249,7 +249,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 {items.map((cartItem, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#070c1e] border border-[#0047AB]/20 rounded-xl p-3.5 flex gap-3 items-center"
+                    className="bg-[#04100c] border border-[#10b981]/20 rounded-xl p-3.5 flex gap-3 items-center"
                   >
                     <img
                       src={cartItem.item.image}
@@ -261,26 +261,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <h4 className="font-bold text-sm text-white truncate">
                         {lang === 'en' ? cartItem.item.nameEn : cartItem.item.nameUr}
                       </h4>
-                      <p className="text-xs text-[#82C8E5] font-semibold">
+                      <p className="text-xs text-[#34d399] font-semibold">
                         Rs. {cartItem.item.price.toLocaleString()} each
                       </p>
                       {cartItem.spicePreference && (
-                        <span className="text-[10px] text-[#6D8196] block capitalize">
+                        <span className="text-[10px] text-[#86efac]/60 block capitalize">
                           Spice: {cartItem.spicePreference}
                         </span>
                       )}
                       {cartItem.specialInstructions && (
-                        <span className="text-[10px] text-[#6D8196] italic block truncate">
+                        <span className="text-[10px] text-[#86efac]/60 italic block truncate">
                           Note: "{cartItem.specialInstructions}"
                         </span>
                       )}
                     </div>
 
                     {/* Quantity Selector */}
-                    <div className="flex items-center gap-2 bg-[#040816] rounded-lg p-1 border border-[#0047AB]/30 shrink-0">
+                    <div className="flex items-center gap-2 bg-[#0a221a] rounded-lg p-1 border border-[#10b981]/30 shrink-0">
                       <button
                         onClick={() => onUpdateQuantity(idx, cartItem.quantity - 1)}
-                        className="w-6 h-6 rounded bg-white/5 hover:bg-[#0047AB] text-white flex items-center justify-center text-xs"
+                        className="w-6 h-6 rounded bg-white/5 hover:bg-[#059669] text-white flex items-center justify-center text-xs"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
@@ -289,7 +289,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       </span>
                       <button
                         onClick={() => onUpdateQuantity(idx, cartItem.quantity + 1)}
-                        className="w-6 h-6 rounded bg-white/5 hover:bg-[#0047AB] text-white flex items-center justify-center text-xs"
+                        className="w-6 h-6 rounded bg-white/5 hover:bg-[#059669] text-white flex items-center justify-center text-xs"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -298,7 +298,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     {/* Remove button */}
                     <button
                       onClick={() => onRemoveItem(idx)}
-                      className="text-[#6D8196] hover:text-red-400 p-1"
+                      className="text-[#86efac]/60 hover:text-red-400 p-1"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -307,18 +307,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Coupon Code Section */}
-              <div className="bg-[#070c1e] p-3.5 rounded-xl border border-[#0047AB]/20">
+              <div className="bg-[#04100c] p-3.5 rounded-xl border border-[#10b981]/20">
                 <form onSubmit={handleApplyCoupon} className="flex gap-2">
                   <input
                     type="text"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
                     placeholder="Coupon (e.g. ZAIKA10)"
-                    className="flex-1 bg-[#040816] border border-[#0047AB]/30 rounded-lg px-3 py-2 text-xs text-white uppercase placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+                    className="flex-1 bg-[#0a221a] border border-[#10b981]/30 rounded-lg px-3 py-2 text-xs text-white uppercase placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-2 bg-[#0047AB]/30 text-[#82C8E5] hover:bg-[#0047AB] hover:text-white border border-[#82C8E5]/30 rounded-lg text-xs font-bold transition-all"
+                    className="px-3 py-2 bg-[#059669]/30 text-[#34d399] hover:bg-[#059669] hover:text-white border border-[#34d399]/30 rounded-lg text-xs font-bold transition-all"
                   >
                     {lang === 'en' ? 'Apply' : 'کوپن لگائیں'}
                   </button>
@@ -334,8 +334,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Customer Info Form */}
-              <div className="space-y-3 bg-[#070c1e] p-4 rounded-xl border border-[#0047AB]/20">
-                <h4 className="text-xs uppercase font-bold text-[#82C8E5] tracking-wider">
+              <div className="space-y-3 bg-[#04100c] p-4 rounded-xl border border-[#10b981]/20">
+                <h4 className="text-xs uppercase font-bold text-[#34d399] tracking-wider">
                   {lang === 'en' ? 'Customer Information' : 'آپ کی تفصیلات'}
                 </h4>
 
@@ -348,7 +348,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder={lang === 'en' ? 'Your Name *' : 'آپ کا نام *'}
-                      className="w-full bg-[#040816] border border-[#0047AB]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+                      className="w-full bg-[#0a221a] border border-[#10b981]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
                     />
                   </div>
                   <div>
@@ -359,7 +359,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder={lang === 'en' ? 'Phone / WhatsApp *' : 'فون نمبر *'}
-                      className="w-full bg-[#040816] border border-[#0047AB]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+                      className="w-full bg-[#0a221a] border border-[#10b981]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
                     />
                   </div>
                 </div>
@@ -373,7 +373,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       value={deliveryAddress}
                       onChange={(e) => setDeliveryAddress(e.target.value)}
                       placeholder={lang === 'en' ? 'Complete Street & House Address *' : 'مکمل پتہ درج کریں *'}
-                      className="w-full bg-[#040816] border border-[#0047AB]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+                      className="w-full bg-[#0a221a] border border-[#10b981]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
                     />
                   </div>
                 )}
@@ -387,7 +387,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       value={tableNumber}
                       onChange={(e) => setTableNumber(e.target.value)}
                       placeholder={lang === 'en' ? 'Table Number (e.g. Table 14) *' : 'ٹیبل نمبر درج کریں *'}
-                      className="w-full bg-[#040816] border border-[#0047AB]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+                      className="w-full bg-[#0a221a] border border-[#10b981]/30 rounded-lg px-3 py-2 text-xs text-white placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
                     />
                   </div>
                 )}
@@ -395,7 +395,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               {/* Payment Method */}
               <div>
-                <label className="block text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+                <label className="block text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
                   {lang === 'en' ? 'Payment Method' : 'ادائیگی کا طریقہ'}
                 </label>
                 <div className="grid grid-cols-3 gap-2 text-xs">
@@ -404,8 +404,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClick={() => setPaymentMethod('cod')}
                     className={`p-2.5 rounded-lg border text-center font-medium transition-all ${
                       paymentMethod === 'cod'
-                        ? 'border-[#82C8E5] bg-[#0047AB]/30 text-white font-bold'
-                        : 'border-[#0047AB]/20 bg-[#070c1e] text-[#6D8196]'
+                        ? 'border-[#34d399] bg-[#059669]/30 text-white font-bold'
+                        : 'border-[#10b981]/20 bg-[#04100c] text-[#86efac]/70'
                     }`}
                   >
                     💵 {lang === 'en' ? 'Cash on Delivery' : 'کیش آن ڈیلیوری'}
@@ -415,8 +415,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClick={() => setPaymentMethod('card')}
                     className={`p-2.5 rounded-lg border text-center font-medium transition-all ${
                       paymentMethod === 'card'
-                        ? 'border-[#82C8E5] bg-[#0047AB]/30 text-white font-bold'
-                        : 'border-[#0047AB]/20 bg-[#070c1e] text-[#6D8196]'
+                        ? 'border-[#34d399] bg-[#059669]/30 text-white font-bold'
+                        : 'border-[#10b981]/20 bg-[#04100c] text-[#86efac]/70'
                     }`}
                   >
                     💳 {lang === 'en' ? 'Card at Doorstep' : 'کارڈ مشین'}
@@ -426,8 +426,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClick={() => setPaymentMethod('online')}
                     className={`p-2.5 rounded-lg border text-center font-medium transition-all ${
                       paymentMethod === 'online'
-                        ? 'border-[#82C8E5] bg-[#0047AB]/30 text-white font-bold'
-                        : 'border-[#0047AB]/20 bg-[#070c1e] text-[#6D8196]'
+                        ? 'border-[#34d399] bg-[#059669]/30 text-white font-bold'
+                        : 'border-[#10b981]/20 bg-[#04100c] text-[#86efac]/70'
                     }`}
                   >
                     📱 JazzCash / Online
@@ -436,18 +436,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Bill Breakdown */}
-              <div className="bg-[#070c1e] p-4 rounded-xl border border-[#0047AB]/20 space-y-2 text-xs">
-                <div className="flex justify-between text-[#d5dee6]">
+              <div className="bg-[#04100c] p-4 rounded-xl border border-[#10b981]/20 space-y-2 text-xs">
+                <div className="flex justify-between text-[#d1fae5]/80">
                   <span>{lang === 'en' ? 'Subtotal' : 'کل قیمت'}</span>
                   <span>Rs. {subtotal.toLocaleString()}</span>
                 </div>
                 {orderType === 'delivery' && (
-                  <div className="flex justify-between text-[#d5dee6]">
+                  <div className="flex justify-between text-[#d1fae5]/80">
                     <span>{lang === 'en' ? 'Delivery Charges' : 'ڈیلیوری چارجز'}</span>
                     <span>Rs. {deliveryFee.toLocaleString()}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#d5dee6]">
+                <div className="flex justify-between text-[#d1fae5]/80">
                   <span>{lang === 'en' ? 'Govt Taxes & Service (5%)' : 'ٹیکس اور سروس'}</span>
                   <span>Rs. {tax.toLocaleString()}</span>
                 </div>
@@ -457,9 +457,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <span>-Rs. {appliedDiscount.toLocaleString()}</span>
                   </div>
                 )}
-                <div className="pt-2 border-t border-[#0047AB]/20 flex justify-between text-sm sm:text-base font-extrabold text-white">
+                <div className="pt-2 border-t border-[#10b981]/20 flex justify-between text-sm sm:text-base font-extrabold text-white">
                   <span>{lang === 'en' ? 'Grand Total' : 'کل رقم'}</span>
-                  <span className="text-[#82C8E5]">Rs. {total.toLocaleString()}</span>
+                  <span className="text-[#34d399]">Rs. {total.toLocaleString()}</span>
                 </div>
               </div>
             </>
@@ -468,11 +468,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {/* Footer Actions */}
         {items.length > 0 && (
-          <div className="p-4 bg-[#070c1e] border-t border-[#0047AB]/20 space-y-2">
+          <div className="p-4 bg-[#05130e] border-t border-[#10b981]/20 space-y-2">
             <button
               id="btn-place-order-now"
               onClick={() => handlePlaceOrder(false)}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0047AB] to-[#000080] hover:from-[#0055cc] hover:to-[#0047AB] text-white border border-[#82C8E5]/30 font-bold text-sm transition-all shadow-lg active:scale-98 flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#059669] via-[#10b981] to-[#047857] hover:from-[#10b981] hover:to-[#059669] text-[#05130e] font-extrabold border border-[#34d399]/40 text-sm transition-all shadow-lg active:scale-98 flex items-center justify-center gap-2"
             >
               <span>
                 {lang === 'en'

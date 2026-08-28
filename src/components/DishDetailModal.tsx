@@ -50,14 +50,14 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative bg-[#0a1128] border border-[#0047AB]/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+        className="relative bg-[#0a221a] border border-[#10b981]/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           id="btn-close-dish-modal"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-[#0047AB] text-white flex items-center justify-center border border-[#82C8E5]/30 transition-all"
+          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-[#059669] text-white flex items-center justify-center border border-[#34d399]/30 transition-all"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -72,16 +72,16 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               alt={item.nameEn}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a221a] via-transparent to-black/40" />
 
             <div className="absolute bottom-4 left-6 flex flex-wrap gap-2">
               {item.isChefSpecial && (
-                <span className="px-2.5 py-1 rounded-md bg-[#0047AB] border border-[#82C8E5]/40 text-[#82C8E5] text-xs font-bold shadow-md">
+                <span className="px-2.5 py-1 rounded-md bg-[#059669] border border-[#34d399]/40 text-[#fef08a] text-xs font-bold shadow-md">
                   ★ {lang === 'en' ? "Chef's Special" : 'شیف سپیشل'}
                 </span>
               )}
               {item.isBestSeller && (
-                <span className="px-2.5 py-1 rounded-md bg-[#000080] border border-[#82C8E5]/40 text-white text-xs font-bold shadow-md">
+                <span className="px-2.5 py-1 rounded-md bg-[#d97706] border border-[#fef08a]/40 text-white text-xs font-bold shadow-md">
                   🔥 {lang === 'en' ? 'Bestseller' : 'سب سے زیادہ پسندیدہ'}
                 </span>
               )}
@@ -94,21 +94,21 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
           </div>
 
           {/* Titles & Pricing */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#0047AB]/20 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#10b981]/20 pb-4">
             <div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-1">
                 {lang === 'en' ? item.nameEn : item.nameUr}
               </h2>
-              <p className="text-sm text-[#82C8E5] font-medium">
+              <p className="text-sm text-[#86efac] font-medium">
                 {lang === 'en' ? item.nameUr : item.nameEn}
               </p>
             </div>
             <div className="text-right sm:text-right">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#82C8E5]">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#34d399]">
                 Rs. {item.price.toLocaleString()}
               </span>
               {item.originalPrice && (
-                <span className="block text-xs text-[#6D8196] line-through">
+                <span className="block text-xs text-[#86efac]/60 line-through">
                   Rs. {item.originalPrice.toLocaleString()}
                 </span>
               )}
@@ -116,18 +116,18 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
           </div>
 
           {/* Info Pills */}
-          <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-[#d5dee6]">
-            <div className="flex items-center gap-1.5 bg-[#070c1e] px-3 py-1.5 rounded-lg border border-[#0047AB]/30">
-              <Users className="w-4 h-4 text-[#82C8E5]" />
+          <div className="flex flex-wrap gap-4 text-xs sm:text-sm text-[#d1fae5]/80">
+            <div className="flex items-center gap-1.5 bg-[#04100c] px-3 py-1.5 rounded-lg border border-[#10b981]/30">
+              <Users className="w-4 h-4 text-[#34d399]" />
               <span>{item.serves}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-[#070c1e] px-3 py-1.5 rounded-lg border border-[#0047AB]/30">
-              <Clock className="w-4 h-4 text-[#82C8E5]" />
+            <div className="flex items-center gap-1.5 bg-[#04100c] px-3 py-1.5 rounded-lg border border-[#10b981]/30">
+              <Clock className="w-4 h-4 text-[#34d399]" />
               <span>{item.prepTime}</span>
             </div>
             {item.calories && (
-              <div className="flex items-center gap-1.5 bg-[#070c1e] px-3 py-1.5 rounded-lg border border-[#0047AB]/30">
-                <Flame className="w-4 h-4 text-[#82C8E5]" />
+              <div className="flex items-center gap-1.5 bg-[#04100c] px-3 py-1.5 rounded-lg border border-[#10b981]/30">
+                <Flame className="w-4 h-4 text-[#f59e0b]" />
                 <span>{item.calories} kcal</span>
               </div>
             )}
@@ -135,24 +135,24 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
           {/* Description */}
           <div>
-            <h3 className="text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+            <h3 className="text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
               {lang === 'en' ? 'Description' : 'تفصیل'}
             </h3>
-            <p className="text-sm sm:text-base text-[#d5dee6] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#d1fae5]/80 leading-relaxed">
               {lang === 'en' ? item.descriptionEn : item.descriptionUr}
             </p>
           </div>
 
           {/* Ingredients */}
           <div>
-            <h3 className="text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+            <h3 className="text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
               {lang === 'en' ? 'Key Ingredients' : 'اہم اجزاء'}
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {(lang === 'en' ? item.ingredientsEn : item.ingredientsUr).map((ing, idx) => (
                 <span
                   key={idx}
-                  className="text-xs bg-[#070c1e] text-[#d5dee6] px-2.5 py-1 rounded-md border border-[#0047AB]/30"
+                  className="text-xs bg-[#04100c] text-[#d1fae5] px-2.5 py-1 rounded-md border border-[#10b981]/30"
                 >
                   {ing}
                 </span>
@@ -163,7 +163,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
           {/* Options (Portion Size) if present */}
           {item.options && item.options.length > 0 && (
             <div>
-              <h3 className="text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+              <h3 className="text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
                 {lang === 'en' ? item.options[0].name : 'سائز منتخب کریں'}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -174,13 +174,13 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                     onClick={() => setSelectedOptionIndex(idx)}
                     className={`flex items-center justify-between p-3 rounded-xl border text-sm font-medium transition-all ${
                       selectedOptionIndex === idx
-                        ? 'border-[#82C8E5] bg-[#0047AB]/30 text-white shadow-md'
-                        : 'border-[#0047AB]/30 bg-[#070c1e] text-[#d5dee6] hover:border-[#82C8E5]/40'
+                        ? 'border-[#34d399] bg-[#059669]/30 text-white shadow-md font-bold'
+                        : 'border-[#10b981]/30 bg-[#04100c] text-[#d1fae5] hover:border-[#34d399]/40'
                     }`}
                   >
                     <span>{choice.label}</span>
                     {choice.extraPrice !== 0 && (
-                      <span className="text-xs text-[#82C8E5]">
+                      <span className="text-xs text-[#34d399]">
                         {choice.extraPrice > 0 ? `+Rs. ${choice.extraPrice}` : `-Rs. ${Math.abs(choice.extraPrice)}`}
                       </span>
                     )}
@@ -192,7 +192,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
 
           {/* Spice Level Preference */}
           <div>
-            <h3 className="text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2">
+            <h3 className="text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2">
               {lang === 'en' ? 'Spice Preference' : 'مرچ کا انتخاب'}
             </h3>
             <div className="grid grid-cols-3 gap-2">
@@ -207,8 +207,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
                   onClick={() => setSpicePreference(sp.id as any)}
                   className={`p-2.5 rounded-lg border text-xs sm:text-sm font-medium text-center transition-all ${
                     spicePreference === sp.id
-                      ? 'border-[#82C8E5] bg-[#0047AB]/30 text-white font-bold'
-                      : 'border-[#0047AB]/30 bg-[#070c1e] text-[#d5dee6] hover:border-[#82C8E5]/40'
+                      ? 'border-[#34d399] bg-[#059669]/30 text-white font-bold'
+                      : 'border-[#10b981]/30 bg-[#04100c] text-[#d1fae5] hover:border-[#34d399]/40'
                   }`}
                 >
                   {lang === 'en' ? sp.labelEn : sp.labelUr}
@@ -221,7 +221,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
           <div>
             <label
               htmlFor="special-dish-notes"
-              className="block text-xs uppercase tracking-wider text-[#82C8E5] font-semibold mb-2"
+              className="block text-xs uppercase tracking-wider text-[#34d399] font-semibold mb-2"
             >
               {lang === 'en' ? 'Cooking Instructions (Optional)' : 'خصوصی ہدایات (اختیاری)'}
             </label>
@@ -231,19 +231,19 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={lang === 'en' ? 'e.g. Less oil, extra lemon, well done' : 'مثال: کم تیل، اضافی لیموں وغیرہ'}
-              className="w-full bg-[#070c1e] border border-[#0047AB]/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#6D8196] focus:outline-none focus:border-[#82C8E5]"
+              className="w-full bg-[#04100c] border border-[#10b981]/30 rounded-xl px-4 py-2.5 text-sm text-white placeholder-[#5e8174] focus:outline-none focus:border-[#34d399]"
             />
           </div>
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 sm:p-6 bg-[#040816] border-t border-[#0047AB]/20 flex items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 bg-[#05130e] border-t border-[#10b981]/20 flex items-center justify-between gap-4">
           {/* Quantity Controls */}
-          <div className="flex items-center gap-3 bg-[#070c1e] border border-[#0047AB]/30 rounded-xl p-1.5">
+          <div className="flex items-center gap-3 bg-[#04100c] border border-[#10b981]/30 rounded-xl p-1.5">
             <button
               id="btn-modal-qty-minus"
               onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              className="w-8 h-8 rounded-lg bg-black/40 hover:bg-[#0047AB] text-white flex items-center justify-center transition-colors disabled:opacity-40"
+              className="w-8 h-8 rounded-lg bg-black/40 hover:bg-[#059669] text-white flex items-center justify-center transition-colors disabled:opacity-40"
               disabled={quantity <= 1}
             >
               <Minus className="w-4 h-4" />
@@ -254,7 +254,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             <button
               id="btn-modal-qty-plus"
               onClick={() => setQuantity(quantity + 1)}
-              className="w-8 h-8 rounded-lg bg-black/40 hover:bg-[#0047AB] text-white flex items-center justify-center transition-colors"
+              className="w-8 h-8 rounded-lg bg-black/40 hover:bg-[#059669] text-white flex items-center justify-center transition-colors"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -267,8 +267,8 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
             disabled={isAdded}
             className={`flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base transition-all shadow-lg ${
               isAdded
-                ? 'bg-emerald-500 text-black'
-                : 'bg-gradient-to-r from-[#0047AB] to-[#000080] hover:from-[#0055cc] hover:to-[#0047AB] text-white border border-[#82C8E5]/30 shadow-md active:scale-98'
+                ? 'bg-emerald-400 text-black'
+                : 'bg-gradient-to-r from-[#059669] via-[#10b981] to-[#047857] hover:from-[#10b981] hover:to-[#059669] text-[#05130e] font-extrabold border border-[#34d399]/40 shadow-md active:scale-98'
             }`}
           >
             {isAdded ? (
@@ -278,7 +278,7 @@ export const DishDetailModal: React.FC<DishDetailModalProps> = ({
               </>
             ) : (
               <>
-                <ShoppingBag className="w-5 h-5 text-[#82C8E5]" />
+                <ShoppingBag className="w-5 h-5 text-[#05130e]" />
                 <span>
                   {lang === 'en' ? `Add to Order • Rs. ${calculatedPrice.toLocaleString()}` : `آرڈر میں شامل کریں • Rs. ${calculatedPrice.toLocaleString()}`}
                 </span>

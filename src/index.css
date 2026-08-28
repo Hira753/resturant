@@ -2,18 +2,19 @@
 
 @layer base {
   :root {
-    --brand-primary: #0047AB;
-    --brand-navy: #000080;
-    --brand-sky: #82C8E5;
-    --brand-slate: #6D8196;
-    --brand-bg: #040816;
-    --brand-surface: #0a1128;
-    --brand-surface-card: #0d1733;
+    --brand-primary: #059669;
+    --brand-navy: #064e3b;
+    --brand-sky: #34d399;
+    --brand-copper: #f59e0b;
+    --brand-slate: #86efac;
+    --brand-bg: #05130e;
+    --brand-surface: #0a221a;
+    --brand-surface-card: #0f2d22;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #040816;
+    background-color: #05130e;
     color: #f1f5f9;
   }
   .font-serif {
@@ -30,13 +31,13 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #040816;
+  background: #05130e;
 }
 ::-webkit-scrollbar-thumb {
-  background: #6D8196;
+  background: #10b981;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0047AB;
+  background: #34d399;
 }
 

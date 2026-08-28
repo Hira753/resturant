@@ -80,7 +80,7 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen bg-[#040816] text-[#f1f5f9] flex flex-col ${lang === 'ur' ? 'font-urdu' : ''}`}>
+    <div className={`min-h-screen bg-[#05130e] text-[#f2fbf6] flex flex-col ${lang === 'ur' ? 'font-urdu' : ''}`}>
       {/* Navigation */}
       <Navbar
         lang={lang}
