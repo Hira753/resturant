@@ -1,0 +1,6 @@
+{
+  "name": "Zaika Grand Restaurant & Grill",
+  "description": "Authentic Pakistani and charcoal grill dining with interactive digital menu, special deals, chef specials, and direct online ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

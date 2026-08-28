@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-primary: #0047AB;
+    --brand-navy: #000080;
+    --brand-sky: #82C8E5;
+    --brand-slate: #6D8196;
+    --brand-bg: #040816;
+    --brand-surface: #0a1128;
+    --brand-surface-card: #0d1733;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #040816;
+    color: #f1f5f9;
+  }
+  .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  .font-urdu {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Tahoma, sans-serif;
+  }
+}
+
+/* Custom scrollbar matching new palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #040816;
+}
+::-webkit-scrollbar-thumb {
+  background: #6D8196;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0047AB;
+}
+
